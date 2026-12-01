@@ -5,10 +5,22 @@
     cylinder: "“Push black cylinder into the red circle region.”"
   };
   var state = { task: "tennis", view: "original" };
+  // views not shown for a given task
+  var hidden = { cup: ["center"] };
   var base = document.getElementById("v-base");
   var ours = document.getElementById("v-ours");
 
+  function syncViews() {
+    var skip = hidden[state.task] || [];
+    if (skip.indexOf(state.view) >= 0) state.view = "original";
+    document.querySelectorAll("#view-sel button").forEach(function (b) {
+      b.hidden = skip.indexOf(b.dataset.view) >= 0;
+      b.classList.toggle("active", b.dataset.view === state.view);
+    });
+  }
+
   function load() {
+    syncViews();
     var s = state.task + "_" + state.view + ".mp4";
     base.src = "static/videos/pi05_" + s;
     ours.src = "static/videos/ours_" + s;
